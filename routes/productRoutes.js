@@ -1,22 +1,32 @@
 const express = require("express");
 const router = express.Router();
 
-const products = require("../data/products");
+const Product = require("../models/Product");
+
 
 // GET all products
-router.get("/", (req, res) => {
-  res.status(200).json(products);
+router.get("/", async (req, res) => {
+  try {
+    const products = await Product.find();
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
 });
 
 // GET single product
-router.get("/:id", (req, res) => {
-  const product = products.find(p => p.id == req.params.id);
+router.get("/:id", async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
 
-  if (!product) {
-    return res.status(404).json({ message: "Product not found" });
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ message: "Invalid ID" });
   }
-
-  res.status(200).json(product);
 });
 
 module.exports = router;
