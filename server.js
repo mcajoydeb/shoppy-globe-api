@@ -2,9 +2,10 @@ const express = require("express");
 const app = express();
 
 const productRoutes = require("./routes/productRoutes");
+const cartRoutes = require("./routes/cartRoutes");
 
 app.use(express.json());
-
+app.use("/cart", cartRoutes);
 // Routes
 app.use("/products", productRoutes);
 
