@@ -5,9 +5,8 @@ const productRoutes = require("./routes/productRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 
 app.use(express.json());
-app.use("/cart", cartRoutes);
-// Routes
-app.use("/products", productRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
 
 // Default route
 app.get("/", (req, res) => {

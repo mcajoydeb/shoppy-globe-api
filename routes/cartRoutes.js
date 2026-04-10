@@ -4,6 +4,7 @@ const router = express.Router();
 let cart = require("../data/cart");
 const products = require("../data/products");
 
+
 // POST /cart → Add product
 router.post("/", (req, res) => {
   const { productId, quantity } = req.body;
