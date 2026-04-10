@@ -3,6 +3,8 @@ const app = express();
 
 const productRoutes = require("./routes/productRoutes");
 const cartRoutes = require("./routes/cartRoutes");
+require("dotenv").config();
+const mongoose = require("mongoose");
 
 app.use(express.json());
 app.use("/api/products", productRoutes);
@@ -12,6 +14,11 @@ app.use("/api/cart", cartRoutes);
 app.get("/", (req, res) => {
   res.send("ShoppyGlobe API Running");
 });
+
+// Connect DB
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log(err));
 
 // Server
 const PORT = 5000;
