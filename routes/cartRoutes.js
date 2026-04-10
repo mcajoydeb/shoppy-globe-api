@@ -5,7 +5,7 @@ let cart = require("../data/cart");
 const products = require("../data/products");
 
 
-// POST /cart → Add product
+// POST /cart 
 router.post("/", (req, res) => {
   const { productId, quantity } = req.body;
 
@@ -26,7 +26,7 @@ router.post("/", (req, res) => {
   res.status(201).json({ message: "Product added to cart", cart });
 });
 
-// PUT /cart/:id → Update quantity
+// PUT /cart/:id 
 router.put("/:id", (req, res) => {
   const { quantity } = req.body;
 
