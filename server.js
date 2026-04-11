@@ -3,12 +3,15 @@ const app = express();
 
 const productRoutes = require("./routes/productRoutes");
 const cartRoutes = require("./routes/cartRoutes");
+const authRoutes = require("./routes/authRoutes");
+
 require("dotenv").config();
 const mongoose = require("mongoose");
 
 app.use(express.json());
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api", authRoutes);
 
 // Default route
 app.get("/", (req, res) => {

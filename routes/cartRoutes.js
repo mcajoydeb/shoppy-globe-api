@@ -3,14 +3,15 @@ const router = express.Router();
 
 const Cart = require("../models/Cart");
 const Product = require("../models/Product");
+const authMiddleware = require("../middleware/authMiddleware");
 
-router.get("/", async (req, res) => {
+router.get("/",authMiddleware,  async (req, res) => {
   const cart = await Cart.find().populate("productId");
   res.status(200).json(cart);
 });
 
 // POST /cart 
-router.post("/", async (req, res) => {
+router.post("/", authMiddleware, async (req, res) => {
   const { productId, quantity } = req.body;
 
   const product = await Product.findById(productId);
@@ -32,7 +33,7 @@ router.post("/", async (req, res) => {
 });
 
 // PUT /cart/:id 
-router.put("/:id", async (req, res) => {
+router.put("/:id", authMiddleware, async (req, res) => {
   const { quantity } = req.body;
 
   if (quantity < 1) {
@@ -52,7 +53,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // DELETE /cart/:id → Remove item
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", authMiddleware, async (req, res) => {
   const item = await Cart.findById(req.params.id);
 
   if (!item) {
